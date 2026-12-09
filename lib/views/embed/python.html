@@ -152,7 +152,7 @@ tina.shape("filename.png")</code></pre>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/1.7.4/socket.io.min.js"></script>
   {% endif %}
 
-  {% if config.app.embed.skulpt.local %}
+  {% if config.app.embed.skulpt.local or not config.aws.buckets.cdn.host or config.aws.buckets.cdn.host == 'https://your-cdn-bucket.example.com' %}
   <script type="text/javascript" src="/components/skulpt/skulpt{% if config.app.embed.skulpt.min %}.min{% endif%}.js"></script>
   <script type="text/javascript" src="/components/skulpt/skulpt-stdlib.js"></script>
   {% else %}

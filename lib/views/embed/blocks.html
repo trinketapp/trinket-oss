@@ -112,7 +112,7 @@
 
   <script type="text/javascript" src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/8.0/highlight.min.js"></script>
 
-  {% if config.app.embed.skulpt.local %}
+  {% if config.app.embed.skulpt.local or not config.aws.buckets.cdn.host or config.aws.buckets.cdn.host == 'https://your-cdn-bucket.example.com' %}
   <script type="text/javascript" src="/components/skulpt/skulpt{% if config.app.embed.skulpt.min %}.min{% endif%}.js"></script>
   <script type="text/javascript" src="/components/skulpt/skulpt-stdlib.js"></script>
   {% else %}
